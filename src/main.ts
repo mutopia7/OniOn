@@ -101,6 +101,15 @@ function create(this: any) {
 
     this.physics.add.collider(this.bombs, this.platforms);
     this.physics.add.overlap(this.player, this.bombs, hitBomb, undefined, this);
+
+    // راهنمای انگلیسی در پایین
+    this.add.text(400, 560, 'Use ← → to move, ↑ to jump. Collect stars, avoid bombs!', {
+        fontSize: '18px',
+        color: '#ffffff',
+        backgroundColor: '#000000aa',
+        padding: { x: 10, y: 5 }
+    }).setOrigin(0.5);
+
 }
 
 function update(this: any) {
