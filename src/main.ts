@@ -1,4 +1,5 @@
 import { Game, AUTO } from 'phaser';
+import * as Phaser from 'phaser'; 
 
 const config: Phaser.Types.Core.GameConfig = {
     type: AUTO,
@@ -93,6 +94,13 @@ function create(this: any) {
 
     this.physics.add.collider(this.stars, this.platforms);
     this.physics.add.overlap(this.player, this.stars, collectStar, undefined, this);
+
+    // for create bombs
+
+    this.bombs = this.physics.add.group();
+
+    this.physics.add.collider(this.bombs, this.platforms);
+    this.physics.add.overlap(this.player, this.bombs, hitBomb, undefined, this);
 }
 
 function update(this: any) {
@@ -125,4 +133,29 @@ function collectStar(this: any, player: any, star: any) {
     star.disableBody(true, true);  // ستاره را ناپدید کن
     this.score += 10;              // امتیاز را زیاد کن (فرض می‌کنیم this.score قبلاً تعریف شده)
     this.scoreText.setText('Score: ' + this.score); // متن را به‌روز کن
+
+    // ایجاد بمب جدید در مکان تصادفی
+    const x = Phaser.Math.Between(50, 750);
+    const y = Phaser.Math.Between(50, 400); // در ارتفاعی که احتمالاً با سکو برخورد کند
+    const bomb = this.bombs.create(x, y, 'bomb');
+    bomb.setBounce(1);
+    bomb.setCollideWorldBounds(true);
+    bomb.setVelocity(Phaser.Math.Between(-100, 100), 20);
+    // بمب با سکوها برخورد می‌کند (collider قبلاً اضافه شده)
+}
+
+
+function hitBomb(this: any, player: any, bomb: any) {
+    this.physics.pause();                 // فیزیک را متوقف کن
+    player.setTint(0xff0000);             // بازیکن را قرمز کن
+    player.anims.play('turn');            // انیمیشن ایستاده را نشان بده
+    this.gameOverText = this.add.text(400, 300, 'GAME OVER\nClick to restart', {
+        fontSize: '48px',
+        color: '#fff',
+        align: 'center'
+    }).setOrigin(0.5);
+    // با کلیک روی صفحه، بازی دوباره راه‌اندازی شود
+    this.input.once('pointerdown', () => {
+        this.scene.restart();
+    });
 }
