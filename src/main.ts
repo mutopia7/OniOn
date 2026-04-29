@@ -32,14 +32,14 @@ function preload(this: Phaser.Scene) {
     });
 }
 
-function create(this: Phaser.Scene) {
+function create(this: any) {
     this.add.image(400, 300, 'sky');
 
-    const platforms = this.physics.add.staticGroup();
-    platforms.create(400, 568, 'ground').setScale(2).refreshBody();
-    platforms.create(600, 400, 'ground');
-    platforms.create(50, 250, 'ground');
-    platforms.create(750, 220, 'ground');
+    this.platforms = this.physics.add.staticGroup();
+    this.platforms.create(400, 568, 'ground').setScale(2).refreshBody();
+    this.platforms.create(600, 400, 'ground');
+    this.platforms.create(50, 250, 'ground');
+    this.platforms.create(750, 220, 'ground');
 }
 
 function update(this: Phaser.Scene) {
