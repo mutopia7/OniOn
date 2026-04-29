@@ -41,7 +41,11 @@ function create(this: any) {
     this.platforms.create(50, 250, 'ground');
     this.platforms.create(750, 220, 'ground');
 
+    this.cursors = this.input.keyboard.createCursorKeys();
+
     this.player = this.physics.add.sprite(100, 450, 'dude');
+
+    this.physics.add.collider(this.player, this.platforms);
 
     this.player.setBounce(0.2); // ضریب جهش هنگام برخورد با اجسام
     this.player.setCollideWorldBounds(true); // جلوگیری از خروج از لبه‌های صفحه
@@ -66,6 +70,28 @@ function create(this: any) {
     });
 }
 
-function update(this: Phaser.Scene) {
-    // later
+function update(this: any) {
+    // --- منطق حرکت در اینجا پیاده می‌شود ---
+
+    // حرکت افقی (چپ و راست)
+    if (this.cursors.left.isDown) {
+        this.player.setVelocityX(-160);
+        this.player.anims.play('left', true);
+    } 
+    else if (this.cursors.right.isDown) {
+        this.player.setVelocityX(160);
+        this.player.anims.play('right', true);
+    } 
+    else {
+        // اگر هیچ کلید حرکتی فشرده نشده، سرعت افقی را صفر کن
+        this.player.setVelocityX(0);
+        this.player.anims.play('turn')
+    }
+
+    // حرکت عمودی (پرش)
+    // بررسی می‌کند که آیا کلید 'up' فشرده شده و آیا بازیکن روی زمین (یا یک سکو) ایستاده است.
+    if (this.cursors.up.isDown && this.player.body.touching.down) {
+        this.player.setVelocityY(-330);
+    }
+
 }
