@@ -1,5 +1,5 @@
 import { Game, AUTO } from 'phaser';
-import * as Phaser from 'phaser'; 
+import * as Phaser from 'phaser';
 
 const config: Phaser.Types.Core.GameConfig = {
     type: AUTO,
@@ -56,6 +56,12 @@ function create(this: any) {
 
     this.player.setBounce(0.2); // ضریب جهش هنگام برخورد با اجسام
     this.player.setCollideWorldBounds(true); // جلوگیری از خروج از لبه‌های صفحه
+
+
+    ['left', 'right', 'turn'].forEach(key => {
+        if (this.anims.exists(key)) this.anims.remove(key);
+    });
+
 
     this.anims.create({
         key: 'left', // name of this animation
@@ -151,6 +157,10 @@ function collectStar(this: any, player: any, star: any) {
     bomb.setCollideWorldBounds(true);
     bomb.setVelocity(Phaser.Math.Between(-100, 100), 20);
     // بمب با سکوها برخورد می‌کند (collider قبلاً اضافه شده)
+
+    if (this.score >= 120) {
+        winGame.call(this);
+    }
 }
 
 
@@ -164,6 +174,20 @@ function hitBomb(this: any, player: any, bomb: any) {
         align: 'center'
     }).setOrigin(0.5);
     // با کلیک روی صفحه، بازی دوباره راه‌اندازی شود
+    this.input.once('pointerdown', () => {
+        this.scene.restart();
+    });
+}
+
+function winGame(this: any) {
+    this.physics.pause();
+    this.player.setTint(0x00ff00);
+    this.player.anims.play('turn');
+    this.add.text(400, 300, 'YOU WIN!\nClick to restart', {
+        fontSize: '48px',
+        color: '#00ff00',
+        align: 'center'
+    }).setOrigin(0.5);
     this.input.once('pointerdown', () => {
         this.scene.restart();
     });
