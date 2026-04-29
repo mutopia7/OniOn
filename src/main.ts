@@ -41,6 +41,12 @@ function create(this: any) {
     this.platforms.create(50, 250, 'ground');
     this.platforms.create(750, 220, 'ground');
 
+    this.score = 0;
+    this.scoreText = this.add.text(16, 16, 'Score: 0', {
+        fontSize: '32px',
+        color: '#fff'
+    });
+
     this.cursors = this.input.keyboard.createCursorKeys();
 
     this.player = this.physics.add.sprite(100, 450, 'dude');
@@ -86,6 +92,7 @@ function create(this: any) {
     }
 
     this.physics.add.collider(this.stars, this.platforms);
+    this.physics.add.overlap(this.player, this.stars, collectStar, undefined, this);
 }
 
 function update(this: any) {
@@ -112,4 +119,10 @@ function update(this: any) {
         this.player.setVelocityY(-330);
     }
 
+}
+
+function collectStar(this: any, player: any, star: any) {
+    star.disableBody(true, true);  // ستاره را ناپدید کن
+    this.score += 10;              // امتیاز را زیاد کن (فرض می‌کنیم this.score قبلاً تعریف شده)
+    this.scoreText.setText('Score: ' + this.score); // متن را به‌روز کن
 }
