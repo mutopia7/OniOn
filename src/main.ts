@@ -1,7 +1,7 @@
-import { Game } from 'phaser';
+import { Game, AUTO } from 'phaser';
 
 const config: Phaser.Types.Core.GameConfig = {
-    type: Phaser.AUTO,
+    type: AUTO,   // اینجا دیگر Phaser.AUTO نیست، فقط AUTO
     width: 800,
     height: 600,
     scene: {
@@ -15,17 +15,17 @@ const config: Phaser.Types.Core.GameConfig = {
 const game = new Game(config);
 
 function preload(this: Phaser.Scene) {
-    console.log('preload: assets will be loaded here');
+    console.log('preload');
 }
 
 function create(this: Phaser.Scene) {
-    console.log('create: world is being built');
+    console.log('create');
     this.add.text(400, 300, 'Hello Phaser 4!', {
         fontSize: '32px',
-        color: '#fff'
+        color: '#ffffff'
     }).setOrigin(0.5);
 }
 
-function update(this: Phaser.Scene, time: number, delta: number) {
-    // Nothing yet
+function update(this: Phaser.Scene) {
+    // nothing
 }
