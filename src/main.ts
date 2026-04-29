@@ -1,7 +1,7 @@
 import { Game, AUTO } from 'phaser';
 
 const config: Phaser.Types.Core.GameConfig = {
-    type: AUTO,   // اینجا دیگر Phaser.AUTO نیست، فقط AUTO
+    type: AUTO,
     width: 800,
     height: 600,
     scene: {
@@ -9,23 +9,33 @@ const config: Phaser.Types.Core.GameConfig = {
         create: create,
         update: update
     },
-    backgroundColor: '#2d2d2d'
+    physics: {
+        default: 'arcade',
+        arcade: {
+            gravity: { y: 300 },
+            debug: false
+        }
+    }
 };
 
 const game = new Game(config);
 
 function preload(this: Phaser.Scene) {
-    console.log('preload');
+    this.load.setPath('assets');
+    this.load.image('sky', 'sky.png');
+    this.load.image('ground', 'platform.png');
+    this.load.image('star', 'star.png');
+    this.load.image('bomb', 'bomb.png');
+    this.load.spritesheet('dude', 'dude.png', {
+        frameWidth: 32,
+        frameHeight: 48
+    });
 }
 
 function create(this: Phaser.Scene) {
-    console.log('create');
-    this.add.text(400, 300, 'Hello Phaser 4!', {
-        fontSize: '32px',
-        color: '#ffffff'
-    }).setOrigin(0.5);
+    this.add.image(400, 300, 'sky');
 }
 
 function update(this: Phaser.Scene) {
-    // nothing
+    // later
 }
