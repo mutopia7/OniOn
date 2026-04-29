@@ -52,22 +52,40 @@ function create(this: any) {
 
     this.anims.create({
         key: 'left', // name of this animation
-        frames: this.anims.generateFrameNumbers('dude', { start: 0, end: 3}),
+        frames: this.anims.generateFrameNumbers('dude', { start: 0, end: 3 }),
         frameRate: 10,
         repeat: -1 // endless loop
     });
 
     this.anims.create({
         key: 'turn',
-        frames: [ {key: 'dude' , frame: 4} ] // فریم 4 برای حالت ایستاده
+        frames: [{ key: 'dude', frame: 4 }] // فریم 4 برای حالت ایستاده
     })
 
     this.anims.create({
         key: 'right',
-        frames: this.anims.generateFrameNumbers('dude', { start: 5, end: 8}),
+        frames: this.anims.generateFrameNumbers('dude', { start: 5, end: 8 }),
         frameRate: 10,
         repeat: -1
     });
+
+    // for create stars
+
+    this.stars = this.physics.add.group({
+        key: 'star',
+        repeat: 11,
+        setXY: { x: 12, y: 0, stepX: 70 }
+    });
+
+    const starChildren = this.stars.getChildren();
+    for (let i = 0; i < starChildren.length; i++) {
+        const child = starChildren[i];
+        const randomBounce = 0.2 + Math.random() * (0.4 - 0.2);
+        child.setBounceY(randomBounce);
+        child.setCollideWorldBounds(true);
+    }
+
+    this.physics.add.collider(this.stars, this.platforms);
 }
 
 function update(this: any) {
@@ -77,11 +95,11 @@ function update(this: any) {
     if (this.cursors.left.isDown) {
         this.player.setVelocityX(-160);
         this.player.anims.play('left', true);
-    } 
+    }
     else if (this.cursors.right.isDown) {
         this.player.setVelocityX(160);
         this.player.anims.play('right', true);
-    } 
+    }
     else {
         // اگر هیچ کلید حرکتی فشرده نشده، سرعت افقی را صفر کن
         this.player.setVelocityX(0);
